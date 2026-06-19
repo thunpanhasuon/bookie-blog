@@ -1,10 +1,18 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faGitlab, faLinkedin, faFacebook } from '@fortawesome/free-brands-svg-icons'
+import { PrismaClient } from '@prisma/client'
+import { PrismaPg } from '@prisma/adapter-pg'
 
-export default function Home() {
+const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL })
+const prisma = new PrismaClient({ adapter })
+                                
+export default async function Home() {
+
+  const recentBlog = await prisma.post.findMany();
+  
   return (
-    <main className="max-w-2xl mx-auto px-4 py-10"> 
-      <img src="/cute.jpg" alt="Panha" className="w-24 h-24 rounded-full mb-6" />
+    <main className="max-w-2xl mx-auto px-4 py-15"> 
+      <img src="cute.gif" alt="Panha" className="w-24 h-24 rounded-full mb-6" />
       <p className="mt-6 mb-2">Hello I'm Panha</p>
       <h1 className="text-5xl mb-4">I write about things I learn as a dev.</h1>
       <p className="text-gray-400 text-lg mb-8">CS student. Intern at  <span className="text-[#102e4a] font-semibold">SKAI Technology</span>. Interested in web, backend espically with Web Technolgoy</p>
@@ -16,6 +24,20 @@ export default function Home() {
         <a href="https://gitlab.com/thunpanhasuon" target="_blank" className="text-gray-400 hover:text-black"><FontAwesomeIcon icon={faGitlab} className="w-4 h-4"/></a>
         <a href="www.linkedin.com/in/thun-panha-suon-764404410" target="_blank" className="text-gray-400 hover:text-black"><FontAwesomeIcon icon={faLinkedin} className="w-4 h-4" /></a>
         <a href="https://facebook.com/yourprofile" target="_blank" className="text-gray-400 hover:text-black"><FontAwesomeIcon icon={faFacebook} className="w-4 h-4" /></a>
+      </div>
+      
+      <div className="max-w-2xl mx-auto px-4 py-10">
+          <ul className="flex flex-col gap-8 py-5">
+            { recentBlog.map((blog) => (
+                <li key={blog.id}>
+                    <a href={`/blog/${blog.slug}`} target="_blank">
+                       <p className="text-sm text-gray-400 mb-1">{blog.createdAt.toDateString()}</p>
+                        <h2 className="text-xl font-semibold hover:underline">{blog.title}</h2>
+                        <p className="text-gray-400 mt-1">{blog.description}</p> 
+                    </a>
+                </li>                
+            ))}
+        </ul>
       </div>
     </main>
   );
