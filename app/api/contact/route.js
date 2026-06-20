@@ -11,8 +11,8 @@ export async function POST(req) {
     }
 
     await resend.emails.send({
-      from: 'Bookie Blog <onboarding@resend.dev>', // works out of the box on free tier
-      to: 'thunpanhasuon@gmail.com', // <-- put YOUR real email here
+      from: 'Bookie Blog <onboarding@resend.dev>', 
+      to: 'thunpanhasuon@gmail.com',
       replyTo: email,
       subject: subject ? `New message: ${subject}` : 'New contact form message',
       text: `From: ${name} (${email})\n\n${message}`,
