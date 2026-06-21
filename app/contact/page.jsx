@@ -37,20 +37,17 @@ export default function Contact() {
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div className="mb-2">
-            <h1 className="text-2xl font-bold text-black mb-1.5">Contact Me</h1>
-            <p className="text-gray-400 text-sm">
-              Have a question or want to work together? Send me a message.
-            </p>
+            <h1 className="text-2xl ml-25 font-bold text-black mb-1.5">Contact Me</h1>
           </div>
 
           <div>
-            <label className="text-xs text-gray-500 mb-1 block">Your Name</label>
+            <label className="text-xs text-gray-500 mb-1 block">Name</label>
             <input
               type="text"
               name="name"
               value={form.name}
               onChange={handleChange}
-              placeholder="John Doe"
+              placeholder="username"
               required
               className="w-full border border-gray-200 text-black placeholder-gray-400 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-black transition-colors"
             />
@@ -63,7 +60,7 @@ export default function Contact() {
               name="email"
               value={form.email}
               onChange={handleChange}
-              placeholder="your@email.com"
+              placeholder="username@email.com"
               required
               className="w-full border border-gray-200 text-black placeholder-gray-400 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-black transition-colors"
             />
@@ -85,7 +82,7 @@ export default function Contact() {
             <label className="text-xs text-gray-500 mb-1 block">Your Message</label>
             <textarea
               name="message"
-              placeholder="Tell me what's on your mind..."
+              placeholder="message..."
               rows={4}
               value={form.message}
               onChange={handleChange}
